@@ -18,9 +18,6 @@
 
 #include <windows.h>
 
-#ifdef REC2_MATCHING
-#pragma optimize("gy", on)
-#endif
 
 // FUNCTION: CARMA2_HW 0x0051cad0
 // FUNCTION: CARMA2_SW 0x00517d60
@@ -85,15 +82,6 @@ void C2_HOOK_CDECL Win32ServiceMessages(void) {
     FUN_005171c0();
 #endif
 }
-#ifdef REC2_MATCHING
-#pragma optimize("gy", off)
-#endif
-
-
-
-#ifdef REC2_MATCHING
-#pragma optimize("g", on)
-#endif
 
 // FUNCTION: CARMA2_HW 0x0044c830
 // FUNCTION: CARMA2_SW 0x0044c5e0
@@ -104,7 +92,3 @@ void C2_HOOK_FASTCALL PDCloseReplayFile(void) {
         gAction_replay_buffer_file = NULL;
     }
 }
-
-#ifdef REC2_MATCHING
-#pragma optimize("g", off)
-#endif
