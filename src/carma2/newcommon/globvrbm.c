@@ -26,8 +26,15 @@ br_actor* gStatbarHUD1_actor;
 // GLOBAL: CARMA2_HW 0x0074cab0
 br_actor* gHeadup2_actor;
 
+#endif
+
+// GLOBAL: CARMA2_HW 0x0074cee8
+// GLOBAL: CARMA2_CHEAT 0x00754588
+br_material* gMaterial[2] = { NULL };
+
+#ifdef REC2_HW
 // GLOBAL: CARMA2_HW 0x0074cef0
-br_actor* gHUDsquare_actor;
+br_actor* gHUDsquare_actor = NULL;
 
 // GLOBAL: CARMA2_HW 0x0074cf0c
 br_actor* gMapHUD_actor;
@@ -232,7 +239,7 @@ int gHeadup2_dim_y = 0x1c3;
 int gPowerupHUD_dim_w = 0x40;
 
 // GLOBAL: CARMA2_HW 0x00655e88
-int gPowerupHUD_dim_h = 0x40;
+int gPowerupHUD_dim_h = 0x100;
 
 // GLOBAL: CARMA2_HW 0x00655e8c
 int gPowerupHUD_dim_x = 0xa;
@@ -274,7 +281,7 @@ int gHUDsquare_dim_w = 0x80;
 int gHUDsquare_dim_h = 0x40;
 
 // GLOBAL: CARMA2_HW 0x00655ec4
-int gHUDsquare_dim_x = 0x40;
+int gHUDsquare_dim_x = 0x180;
 
 // GLOBAL: CARMA2_HW 0x0068b8f8
 int gHUDsquare_dim_y;
