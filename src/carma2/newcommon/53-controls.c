@@ -61,12 +61,22 @@ float gMap_render_y = 6.f;
 // GLOBAL: CARMA2_HW 0x00659b34
 // GLOBAL: CARMA2_SW 0x0065451c
 // GLOBAL: CARMA2_CHEAT 0x0066044c
-float gMap_render_width = 128.f;
+float gMap_render_width =
+#ifdef REC2_SW
+    64.0f;
+#else
+    128.0f;
+#endif
 
 // GLOBAL: CARMA2_HW 0x00659b38
 // GLOBAL: CARMA2_SW 0x00654520
 // GLOBAL: CARMA2_CHEAT 0x00660450
-float gMap_render_height = 80.f;
+float gMap_render_height =
+#ifdef REC2_SW
+    40.0f;
+#else
+    80.0f;
+#endif
 
 // GLOBAL: CARMA2_HW 0x0068d8d4
 // GLOBAL: CARMA2_SW 0x0068792c
@@ -132,10 +142,14 @@ int gRecovery_voucher_count;
 // GLOBAL: CARMA2_CHEAT 0x00683d10
 int gHad_auto_recover;
 
+#ifdef REC2_CHEAT
+// GLOBAL: CARMA2_CHEAT 0x00597888
+int gAllow_car_flying = 1;
+#else
 // GLOBAL: CARMA2_HW 0x0067c46c
 // GLOBAL: CARMA2_SW 0x00676be4
-// GLOBAL: CARMA2_CHEAT 0x00597888
 int gAllow_car_flying;
+#endif
 
 // GLOBAL: CARMA2_HW 0x0067c470
 // GLOBAL: CARMA2_SW 0x00676be8
@@ -708,7 +722,7 @@ void C2_HOOK_FASTCALL SetRecovery(void) {
         if (gNet_mode != eNet_mode_none) {
             if (gProgram_state.current_car.time_to_recover) {
                 if (gCancel_recover) {
-                    if (GetRaceTime() + 600 < gProgram_state.current_car.time_to_recover) {
+                    if (gProgram_state.current_car.time_to_recover > GetRaceTime() + 600) {
                         gProgram_state.current_car.time_to_recover = 0;
                         if (!gINT_0067c470) {
                             EarnCredits((int)(gNet_mode != eNet_mode_none ? gRecovery_cost.initial_network[gCurrent_net_game->type] : gRecovery_cost.initial[gProgram_state.skill_level]));
@@ -858,7 +872,20 @@ void C2_HOOK_FASTCALL GetPowerup(int pNum) {
     GotPowerup(&gProgram_state.current_car, pNum);
 }
 
-// CheckSystemKeys
+#ifdef REC2_MATCHING
+#pragma auto_inline(off)
+#endif
+
+// STUB: CARMA2_HW 0x00442e90
+// STUB: CARMA2_SW 0x00442f70
+// STUB: CARMA2_CHEAT 0x00442fb0
+void C2_HOOK_FASTCALL CheckSystemKeys(int pRacing) {
+    NOT_IMPLEMENTED();
+}
+
+#ifdef REC2_MATCHING
+#pragma auto_inline(on)
+#endif
 
 // FUNCTION: CARMA2_HW 0x00443c50
 // FUNCTION: CARMA2_SW 0x00443d30
@@ -1112,6 +1139,7 @@ void C2_HOOK_FASTCALL CycleInvulnerability(void) {
 }
 
 // FUNCTION: CARMA2_HW 0x00444590
+// FUNCTION: CARMA2_SW 0x00444670
 // FUNCTION: CARMA2_CHEAT 0x004446b0
 void C2_HOOK_FASTCALL ToggleTimerFreeze(void) {
 
@@ -1139,6 +1167,7 @@ void C2_HOOK_FASTCALL LoseDosh(void) {
 }
 
 // FUNCTION: CARMA2_HW 0x00444600
+// FUNCTION: CARMA2_SW 0x004446e0
 // FUNCTION: CARMA2_CHEAT 0x00444720
 void C2_HOOK_FASTCALL ToggleHeadupMap(int pArg) {
 
@@ -1338,7 +1367,7 @@ void C2_HOOK_FASTCALL EnterUserMessage(void) {
         return;
     }
     if (the_key == last_key) {
-        if (next_time < PDGetTotalTime()) {
+        if (PDGetTotalTime() > next_time) {
             next_time += 100;
         } else {
             the_key = -1000;
@@ -1382,7 +1411,7 @@ void C2_HOOK_FASTCALL EnterUserMessage(void) {
         }
         break;
     default:
-        if (gKey_mapping[71] == the_key) {
+        if (the_key == gKey_mapping[71]) {
             about_to_die = 1;
             break;
         }
