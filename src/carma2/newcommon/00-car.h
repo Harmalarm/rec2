@@ -191,6 +191,8 @@ extern void C2_HOOK_FASTCALL FindFace(br_vector3* pPosition, br_vector3* pDir, b
 
 extern int C2_HOOK_FASTCALL FindFloorInBoxBU(br_vector3* pPosition, br_vector3* pDirection, br_vector3* pNormal, br_scalar* pDistance, tPhysics_object* pObject);
 
+extern void C2_HOOK_FASTCALL FUN_0041e570(void);
+
 extern void C2_HOOK_FASTCALL CancelPendingCunningStunt(void);
 
 // SetAmbientPratCam
@@ -219,7 +221,7 @@ extern void C2_HOOK_FASTCALL FreezeMechanics(void);
 
 // FlyCar
 
-// GetCarOverallBoundsMinY
+extern float C2_HOOK_FASTCALL GetCarOverallBoundsMinY(const tCar_spec* pCar_spec);
 
 extern void C2_HOOK_FASTCALL SetCarSuspGiveAndHeight(tCar_spec* pCar, float pFront_give_factor, float pRear_give_factor, float pDamping_factor, float pExtra_front_height, float pExtra_rear_height);
 
