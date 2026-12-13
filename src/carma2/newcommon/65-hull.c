@@ -10,6 +10,7 @@
 
 // GLOBAL: CARMA2_HW 0x0067942c
 // GLOBAL: CARMA2_SW 0x00673b9c
+// GLOBAL: CARMA2_CHEAT 0x00680cdc
 tCollision_shape_polyhedron_data* gPolyhedron_to_sort;
 
 // GLOBAL: CARMA2_HW 0x00679420
@@ -25,14 +26,15 @@ tPhysicsError C2_HOOK_FASTCALL ConvexHull2D(tCollision_shape_polyhedron_data* pP
 }
 
 // FUNCTION: CARMA2_HW 0x00420d60
+// FUNCTION: CARMA2_SW 0x00420de0
 // FUNCTION: CARMA2_CHEAT 0x00420fc0
 br_scalar C2_HOOK_FASTCALL SignedTwiceAreaOf3DTriangle(const br_vector3* pV1, const br_vector3* pV2) {
     br_scalar x;
     br_scalar y;
     br_scalar z;
 
-    y = pV1->v[2] * pV2->v[0] - pV1->v[0] * pV2->v[2];
     x = pV1->v[1] * pV2->v[2] - pV1->v[2] * pV2->v[1];
+    y = pV1->v[2] * pV2->v[0] - pV1->v[0] * pV2->v[2];
     z = pV1->v[0] * pV2->v[1] - pV1->v[1] * pV2->v[0];
     return x * gPhysics_reference_normal_comparison.v[0] + y * gPhysics_reference_normal_comparison.v[1] + z * gPhysics_reference_normal_comparison.v[2];
 }
@@ -103,11 +105,31 @@ int C2_HOOK_FASTCALL Collinear(const br_vector3* pV1, const br_vector3* pV2, con
 // AddPointToPolyhedron
 
 #ifdef REC2_MATCHING
-// STUB: CARMA2_HW 0x00421fd0
-// STUB: CARMA2_SW 0x00422050
-undefined4* C2_HOOK_FASTCALL FUN_00421fd0(int pCount_points) {
-    NOT_IMPLEMENTED();
-    /* Unused */
+
+// FUNCTION: CARMA2_HW 0x00421fd0
+// FUNCTION: CARMA2_SW 0x00422050
+// FUNCTION: CARMA2_CHEAT 0x00422220
+tFUN_00421fd0* C2_HOOK_FASTCALL FUN_00421fd0(int pCount_points) {
+    /* Unused function */
+    tFUN_00421fd0* result;
+    int count_faces;
+    int count_indices;
+
+    count_faces = pCount_points - 2;
+    count_indices = count_faces * 3;
+
+    /* FIXME: replace "32" with sizeof(some_struct) */
+    result = BrMemAllocate(sizeof(tU16) * count_indices + 32 * count_faces + sizeof(br_vector3) * pCount_points + sizeof(tFUN_00421fd0), BR_MEMORY_APPLICATION);
+    if (result == NULL) {
+        return NULL;
+    }
+    result->field_0x0c = (br_vector3*)(result + 1);
+    result->field_0x10 = (tU16*)(result->field_0x0c + pCount_points);
+    result->field_0x14 = (undefined*)(result->field_0x10 + count_indices);
+    result->field_0x00 = 0;
+    result->field_0x04 = 0;
+    result->field_0x08 = 0;
+    return result;
 }
 #endif
 
