@@ -24,7 +24,7 @@ extern int C2_HOOK_FASTCALL Collinear(const br_vector3* pV1, const br_vector3* p
 
 // DRVector4Negate
 
-// ConstructTetrahedron
+extern tPhysicsError C2_HOOK_FASTCALL ConstructTetrahedron(tCollision_shape_polyhedron_data* pPolyhedron, tPolyhedron_edge_indexes* pEdge_planes);
 
 // CheckSignOfNormal
 
@@ -34,15 +34,24 @@ extern int C2_HOOK_FASTCALL Collinear(const br_vector3* pV1, const br_vector3* p
 
 // AdjustEdgePlanes
 
-// AddPointToPolyhedron
+extern int C2_HOOK_FASTCALL AddPointToPolyhedron(tCollision_shape_polyhedron_data* pPolyhedron, br_vector3* pPoint, tU8 pPoint_index, tPolyhedron_edge_indexes* pEdge_planes);
 
 #ifdef REC2_MATCHING
-extern undefined4* C2_HOOK_FASTCALL FUN_00421fd0(int pCount_points);
+typedef struct {
+    undefined4 field_0x00;
+    undefined4 field_0x04;
+    undefined4 field_0x08;
+    br_vector3* field_0x0c;
+    tU16* field_0x10;
+    undefined* field_0x14;
+} tFUN_00421fd0;
+
+extern tFUN_00421fd0* C2_HOOK_FASTCALL FUN_00421fd0(int pCount_points);
 #endif
 
-// AdjustEdges
+extern void C2_HOOK_FASTCALL AdjustEdges(tCollision_shape_polyhedron_data* pPolyhedron, tU8 pOld_index, tU8 pNew_index);
 
-// PointOnShape
+extern int C2_HOOK_FASTCALL PointOnShape(tCollision_shape_polyhedron_data* pPolyhedron, tU8 pIndex);
 
 extern tPhysicsError C2_HOOK_FASTCALL ConvexHull3D(tCollision_shape_polyhedron_data* pPolyhedron);
 
