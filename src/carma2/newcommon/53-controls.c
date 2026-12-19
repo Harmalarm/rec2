@@ -502,8 +502,8 @@ void C2_HOOK_FASTCALL SetFlag(tU32 pFlag) {
 // FUNCTION: CARMA2_HW 0x004415c0
 // FUNCTION: CARMA2_SW 0x004416a0
 // FUNCTION: CARMA2_CHEAT 0x00441890
-void C2_HOOK_FASTCALL FinishRace(int pArg) {
-    (void)pArg;
+void C2_HOOK_FASTCALL FinishRace(tU32 pFlag) {
+    (void)pFlag;
     CompleteRace();
 }
 
@@ -1166,7 +1166,7 @@ void C2_HOOK_FASTCALL FlipUpCar(tCar_spec* pCar_spec) {
 // FUNCTION: CARMA2_HW 0x00442e80
 // FUNCTION: CARMA2_SW 0x00442f60
 // FUNCTION: CARMA2_CHEAT 0x00442fa0
-void C2_HOOK_FASTCALL GetPowerup(int pNum) {
+void C2_HOOK_FASTCALL GetPowerup(tU32 pNum) {
 
     GotPowerup(&gProgram_state.current_car, pNum);
 }
@@ -1429,8 +1429,8 @@ void C2_HOOK_FASTCALL PollCameraControls(tU32 pCamera_period) {
 // FUNCTION: CARMA2_HW 0x00444350
 // FUNCTION: CARMA2_SW 0x00444430
 // FUNCTION: CARMA2_CHEAT 0x004444a0
-void C2_HOOK_FASTCALL SetFlag2(int pArg) {
-    (void)pArg;
+void C2_HOOK_FASTCALL SetFlag2(tU32 pFlag) {
+    (void)pFlag;
     gAllow_car_flying = 1;
     ToggleFlying();
     gAllow_car_flying = gCar_flying;
@@ -2060,8 +2060,9 @@ void C2_HOOK_FASTCALL SteelBollock(void) {
 // FUNCTION: CARMA2_HW 0x00444f10
 // FUNCTION: CARMA2_SW 0x00444ff0
 // FUNCTION: CARMA2_CHEAT 0x00445430
-void C2_HOOK_FASTCALL RichardsSphere(int pNum) {
+void C2_HOOK_FASTCALL RichardsSphere(tU32 pFlag) {
 
+    (void)pFlag;
     TotallyRepairACar(gCar_to_view);
     SteelBollock();
 }
